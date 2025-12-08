@@ -1,0 +1,37 @@
+\section{Patient States Simulation}
+
+To validate the model's behavior under physiological conditions, we simulated two distinct patient states: \textbf{Rest} and \textbf{Exercise}. These states are defined by the frequency and amplitude of the ventilator pressure signal $P_{ao}(t)$.
+
+\subsection{Methodology}
+The input signal was defined as a sinusoidal pressure wave:
+\begin{equation}
+    P_{ao}(t) = A \cdot \sin(2\pi f t)
+\end{equation}
+The parameters for each state were chosen as follows:
+\begin{itemize}
+    \item \textbf{Rest State:} Frequency = 15 breaths/min ($0.25$ Hz), Amplitude = 5 cmH$_2$O. This represents normal tidal breathing.
+    \item \textbf{Exercise State:} Frequency = 40 breaths/min ($0.67$ Hz), Amplitude = 10 cmH$_2$O. This represents a state of high respiratory demand.
+\end{itemize}
+
+A total of 2,000 breathing cycles were simulated for each state to ensure a robust dataset for subsequent analysis.
+
+\subsection{Results}
+The comparison between the input pressure ($P_{ao}$) and the resulting airflow ($Q$) for both states is shown in Figure \ref{fig:rest_vs_exercise}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{img/rest_vs_exercise.png}
+    \caption{Simulation results for Rest (top) and Exercise (bottom) states. Blue lines represent the input pressure ($P_{ao}$), and dashed red lines represent the output airflow ($Q$).}
+    \label{fig:rest_vs_exercise}
+\end{figure}
+
+\textbf{Observations:}
+\begin{enumerate}
+    \item \textbf{Phase Shift:} In both states, the airflow signal $Q(t)$ leads the pressure signal $P_{ao}(t)$ by approximately 90 degrees. This behavior is consistent with RC circuits where current leads voltage, confirming the capacitive nature of the lung compliance model.
+    \item \textbf{Amplitude Response:} 
+    \begin{itemize}
+        \item At \textbf{Rest}, a pressure amplitude of 5 cmH$_2$O resulted in a peak flow of approximately 0.8 L/s.
+        \item During \textbf{Exercise}, increasing the pressure to 10 cmH$_2$O and the frequency to 40 bpm resulted in a peak flow of approximately 3.8 L/s. 
+    \end{itemize}
+    The significant increase in flow during exercise is due to both the higher driving pressure and the frequency-dependent impedance of the respiratory system.
+\end{enumerate}

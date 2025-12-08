@@ -1,0 +1,31 @@
+\section{Sensitivity Analysis}
+
+A local sensitivity analysis was performed to determine which model parameters have the most significant impact on the system's output. 
+
+\subsection{Methodology}
+The sensitivity was evaluated by perturbing each nominal parameter by $+20\%$ and measuring the percentage change in the steady-state amplitude of the output airflow ($Y$). The sensitivity index ($S$) was calculated as:
+
+\begin{equation}
+    S(\%) = \frac{\Delta Y / Y_{nom}}{\Delta P / P_{nom}} \times 100
+\end{equation}
+
+Where $Y$ represents the peak-to-peak amplitude of the airflow $Q(t)$. The nominal parameters used were: $R_c=1$, $R_p=0.5$, $C_s=0.005$, $C_L=0.2$, and $C_w=0.2$.
+
+\subsection{Results}
+The results of the sensitivity analysis are summarized in Figure \ref{fig:sensitivity}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/params_sensitivity.png}
+    \caption{Parameter sensitivity comparison. The bars represent the percentage change in output amplitude resulting from a parameter perturbation.}
+    \label{fig:sensitivity}
+\end{figure}
+
+\textbf{Analysis:}
+\begin{itemize}
+    \item \textbf{Highest Sensitivity ($R_c$):} The Central Airway Resistance ($R_c$) shows the highest magnitude of sensitivity (approx. -32\%). This indicates that $R_c$ is the dominant factor limiting airflow in this model configuration. An increase in resistance leads to a significant decrease in flow amplitude (negative correlation).
+    \item \textbf{Lowest Sensitivity ($C_s$):} The Shunt Compliance ($C_s$) has the smallest impact on the output (approx. -4\%). This confirms the theoretical assumption that under normal conditions, the shunted volume is negligible compared to the alveolar ventilation.
+    \item \textbf{Compliances ($C_L, C_w$):} The lung and chest wall compliances show a moderate, symmetric negative sensitivity (approx. -20\%). Since they are modeled in series, they contribute equally to the total elastance of the system.
+\end{itemize}
+
+Based on this analysis, accurate estimation of $R_c$ is critical for the model's predictive validity, while errors in $C_s$ are less likely to affect the general behavior of the system.

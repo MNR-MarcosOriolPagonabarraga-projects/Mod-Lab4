@@ -1,0 +1,66 @@
+\section{Parameter Estimation}
+
+Following the sensitivity analysis, the parameter $R_c$ (Central Airway Resistance) was identified as having the 
+most significant impact on the respiratory airflow. The objective of this section is to estimate the value of 
+$R_c$ by fitting the model's output to a reference dataset, effectively simulating a "model-to-patient" calibration 
+process.
+
+\subsection{Methodology}
+The parameter estimation problem was formulated as an optimization task where the goal is to minimize the discrepancy 
+between the "observed" patient data and the model simulation.
+
+\subsubsection{Setup}
+\begin{itemize}
+    \item \textbf{Real Patient Data ($y_{real}$):} A reference simulation was generated using the nominal parameter set 
+    ($R_c = 1.0$ cmH$_2$O$\cdot$s/L). This served as the ground truth.
+
+    \item \textbf{Initial Estimate:} The optimization procedure was initialized with a deliberately incorrect value of 
+    $R_c = 0.2$ to test the algorithm's ability to converge to the true value.
+    \item \textbf{Cost Function ($f_c$):} The goodness of fit was quantified using the normalized sum of squared errors, 
+    as specified in the laboratory guidelines:
+    \begin{equation}
+        f_c(\theta) = \frac{\sum_{t} (y_{real}(t) - y_{model}(t, \theta))^2}{\sum_{t} y_{real}(t)^2} \times 10
+    \end{equation}
+    where $\theta$ represents the parameter being estimated ($R_c$).
+\end{itemize}
+
+\subsubsection{Optimization Algorithm}
+The \texttt{fminsearch} function in MATLAB, which implements the Nelder-Mead simplex algorithm, was used to minimize 
+the cost function. The termination tolerances for both the function value (\texttt{TolFun}) and the parameter value 
+(\texttt{TolX}) were set to $1 \times 10^{-3}$.
+
+\subsection{Results}
+The optimization process successfully converged to the target value.
+
+\begin{itemize}
+    \item \textbf{Target Parameter:} $R_c = 1.0000$
+    \item \textbf{Estimated Parameter:} $R_c = 1.0000$
+    \item \textbf{Final Cost:} $5.03 \times 10^{-26}$ (effectively zero)
+    \item \textbf{Iterations:} 16
+    \item \textbf{Computation Time:} 11.21 s
+\end{itemize}
+
+Figure \ref{fig:estimation_fit} shows the final agreement between the reference patient signal and the estimated model 
+output. The two signals overlap perfectly, confirming the accuracy of the estimation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/estimation_result.png}
+    \caption{Comparison between the "Real Patient" airflow (black solid line) and the model output after parameter estimation 
+    (red dashed line). The estimated $R_c$ matches the target value of 1.000.}
+    \label{fig:estimation_fit}
+\end{figure}
+
+The convergence history of the cost function is shown in Figure \ref{fig:optimization_history}. The algorithm rapidly reduced 
+the error within the first 6 iterations before fine-tuning the parameter value.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/function_value.png}
+    \caption{Optimization convergence history showing the reduction of the cost function value over iterations.}
+    \label{fig:optimization_history}
+\end{figure}
+
+The results demonstrate that $R_c$ is a highly identifiable parameter. The cost function landscape for $R_c$ is likely convex 
+near the nominal value, allowing the derivative-free Nelder-Mead algorithm to find the global minimum efficiently. This validates 
+the feasibility of using this model for non-invasive estimation of airway resistance given clinical pressure and flow data.

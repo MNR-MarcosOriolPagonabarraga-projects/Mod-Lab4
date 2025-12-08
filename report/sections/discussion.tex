@@ -1,0 +1,29 @@
+\section{Discussion}
+
+\subsection{Model Validation}
+The simulation of the two patient states (Rest and Exercise) demonstrated that the electrical analog model correctly 
+captures the fundamental dynamics of the respiratory system. The observation that airflow $Q(t)$ leads the airway 
+opening pressure $P_{ao}(t)$ assess the dominance of the elastic components (capacitors $C_L$ and $C_w$) at normal 
+breathing frequencies. This behavior aligns with the physiological reality that the lungs must expand (accumulate volume) 
+before pressure equilibrates. Furthermore, the model responded linearly to increased demand; doubling the pressure 
+amplitude and increasing frequency during the "Exercise" state resulted in a proportional increase in airflow, consistent 
+with the linear resistance and compliance assumptions made in this specific model configuration.
+
+\subsection{Parameter Sensitivity}
+The sensitivity analysis revealed that the Central Airway Resistance ($R_c$) is the most critical parameter in the 
+system, with a sensitivity index of approximately -32\%. Physically, this makes sense as $R_c$ is the first element 
+in the series circuit; all airflow must pass through the central airways before reaching the alveolar or 
+shunt compartments. Consequently, any change in $R_c$ (such as bronchoconstriction in asthma) will have an immediate 
+and significant damping effect on total airflow.
+
+Conversely, the Shunt Compliance ($C_s$) exhibited the lowest sensitivity ($<5\%$). This suggests that 
+under normal physiological conditions, the volume of air "wasted" or shunted into the airway walls due to compressibility 
+is negligible compared to the volume entering the lungs.
+
+\subsection{Feasibility of Parameter Estimation}
+The estimation of $R_c$ using the \texttt{fminsearch} algorithm proved highly effective. Despite initializing the parameter
+at $R_c = 0.2$ (an 80\% error from the nominal value), the algorithm converged to the target value of $1.0$ in just 16 
+iterations with negligible final error. 
+
+This rapid convergence indicates that the cost function surface with respect to $R_c$ is well-behaved (likely convex) without 
+local minima in the search region.

@@ -1,0 +1,19 @@
+\section{Introduction}
+
+The objective of this laboratory is to study the mechanics of the human respiratory system through mathematical 
+modeling and simulation. The respiratory system is complex, involving the interactions between airflow, lung 
+elasticity, and chest wall mechanics. To analyze these dynamics, an electrical equivalent circuit model is employed.
+
+In this analogy:
+\begin{itemize}
+    \item \textbf{Pressure ($P$)} is analogous to Voltage ($V$).
+    \item \textbf{Airflow ($Q$)} is analogous to Current ($I$).
+    \item \textbf{Airway Resistance ($R$)} represents the opposition to flow in the trachea and bronchi.
+    \item \textbf{Compliance ($C$)} represents the elasticity (capacitance) of the lungs and chest wall.
+\end{itemize}
+
+The specific model used divides the airways into central ($R_c$) and peripheral ($R_p$) components and accounts 
+or the compliance of the lungs ($C_L$), chest wall ($C_w$), and a shunt compliance ($C_s$) representing gas 
+compressibility and airway wall elasticity. The goal is to derive the transfer function relating the input pressure 
+at the airway opening ($P_{ao}$) to the total airflow ($Q$), implement this in Simulink, and perform sensitivity 
+analysis to determine which physiological parameters most significantly impact the respiratory flow.

@@ -1,0 +1,30 @@
+\section{Mathematical and Computational Model}
+
+\subsection{Conceptual Model}
+The lung mechanics are modeled using the electrical circuit shown in the laboratory specifications. The system is governed by the conservation of flow (Kirchhoff's Current Law) and pressure drops (Kirchhoff's Voltage Law).
+
+The total pressure drop across the system is given by the sum of resistive and elastic pressure components. The fundamental differential equations describing the system states (pressures across capacitors) are derived as follows:
+
+\begin{equation}
+    Q(t) = \frac{P_{ao}(t) - P_{aw}(t)}{R_c}
+\end{equation}
+
+\begin{equation}
+    Q_A(t) = \frac{P_{aw}(t) - P_A(t)}{R_p}
+\end{equation}
+
+Where $P_{aw}$ is the pressure in the central airways and $P_A$ is the alveolar pressure. The system accounts for the compliances via the relationships $I = C \frac{dV}{dt}$:
+
+\begin{equation}
+    \frac{dP_{aw}}{dt} = \frac{1}{C_s} (Q(t) - Q_A(t))
+\end{equation}
+
+\subsection{Simulink Implementation}
+The derived differential equations were implemented in MATLAB Simulink. The model takes the airway opening pressure $P_{ao}$ as an external input and outputs the total airflow $Q$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{img/LungModel.png}
+    \caption{Simulink block diagram implementation of the lung mechanics model.}
+    \label{fig:lung_model}
+\end{figure}
