@@ -3,7 +3,24 @@
 A local sensitivity analysis was performed to determine which model parameters have the most significant impact on the system's output. 
 
 \subsection{Methodology}
-The sensitivity was evaluated by perturbing each nominal parameter by $+20\%$ and measuring the percentage change in the steady-state amplitude of the output airflow ($Y$). The sensitivity index ($S$) was calculated as:
+The sensitivity was evaluated by perturbing each nominal parameter by $+20\%$ and measuring the percentage change in the steady-state amplitude of the output airflow ($Y$). The following code snippet demonstrates the iterative process used to calculate the sensitivity index for each parameter:
+
+\begin{lstlisting}[caption={Calculation of sensitivity index by parameter perturbation}]
+nomVal = 1.0;
+pertVal = nomVal * 1.2; % +20% perturbation
+
+% Run Nominal Simulation
+outNom = runSim('LungModel', nomVal);
+Y_nom = (max(outNom.Q) - min(outNom.Q)) / 2; % Amplitude
+
+% Run Perturbed Simulation
+outPert = runSim('LungModel', pertVal);
+Y_new = (max(outPert.Q) - min(outPert.Q)) / 2;
+
+S_percent = calcSensitivity(nomVal, pertVal, Y_nom, Y_new);
+\end{lstlisting}
+
+The sensitivity index ($S$) was formally calculated as:
 
 \begin{equation}
     S(\%) = \frac{\Delta Y / Y_{nom}}{\Delta P / P_{nom}} \times 100
@@ -12,11 +29,10 @@ The sensitivity was evaluated by perturbing each nominal parameter by $+20\%$ an
 Where $Y$ represents the peak-to-peak amplitude of the airflow $Q(t)$. The nominal parameters used were: $R_c=1$, $R_p=0.5$, $C_s=0.005$, $C_L=0.2$, and $C_w=0.2$.
 
 \subsection{Results}
-The results of the sensitivity analysis are summarized in Figure \ref{fig:sensitivity}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{img/params_sensitivity.png}
+    \includegraphics[width=0.6\textwidth]{img/params_sensitivity.png}
     \caption{Parameter sensitivity comparison. The bars represent the percentage change in output amplitude resulting from a parameter perturbation.}
     \label{fig:sensitivity}
 \end{figure}
