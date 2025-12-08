@@ -1,19 +1,13 @@
 function fun_opt = FunctionEstima(param_to_estimate)
     % control parameters
-    startT=0
-    stopT= ???
-    f=???
-    %Parameter values
-    Rc_estim=param_to_estimate;???
-    %Real system
-    Rc =
-    Rp=
-    Cs=
-    CL=
-    Cw=
+    startT=0;
+    stopT=10;
+
+    Rc=param_to_estimate;
+
     % simulate model & obtain the final value of the cost function:
-    simopt = simset('solver','???','SrcWorkspace','Current');
-    [time,stateVar,errorRespiratorymodel]=sim('RealSystem&Model',[startT,stopT],simopt);
+    simopt = simset('SrcWorkspace','Current');
+    [time,~,errorRespiratorymodel]=sim('LungModel',[startT,stopT],simopt);
     h=figure
     plot(time,errorRespiratorymodel); hold on;
     title('object function evolution')

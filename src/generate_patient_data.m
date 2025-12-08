@@ -22,7 +22,7 @@ stateA.amp = 5;
 stateA.Tsim = num_breaths / stateA.freq;
 
 % State B: Exercise (Increased frequency and amplitude)
-% ~30-40 bpm. Higher pressure required.
+% ~30-40 bpm
 stateB.name = 'Exercise';
 stateB.bpm = 40;
 stateB.freq = stateB.bpm / 60;
@@ -31,7 +31,7 @@ stateB.Tsim = num_breaths / stateB.freq;
 
 states = [stateA, stateB];
 
-%% 3. Simulation Loop
+%% Simulation Loop
 figure('Name', 'Patient States Preview', 'Color', 'w');
 
 for i = 1:length(states)
@@ -55,13 +55,13 @@ for i = 1:length(states)
     
     % 10-second window to verify behavior
     subplot(2,1,i);
-    plot_idx = t <= 15; % Look at first 15 seconds
+    plot_idx = t <= 15;
     yyaxis left
     plot(t(plot_idx), Pao_signal(plot_idx), 'b', 'LineWidth', 1.5);
     ylabel('P_{ao} (cmH_2O)');
     
     yyaxis right
-    % Align Q vectors if size mismatch due to variable step (interp usually handled by runSim but safe to check)
+    % Align Q vectors if size mismatch due to variable step
     if length(Q_time) ~= length(t)
         Q_plot = interp1(Q_time, Q_data, t(plot_idx));
     else

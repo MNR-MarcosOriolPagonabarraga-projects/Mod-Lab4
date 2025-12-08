@@ -1,8 +1,7 @@
-%% Sensitivity Analysis with runSimWithInput
 clc; clear; close all;
 
-% 1. Configuration
-modelName = 'LungModel'; % Ensure this matches your .slx file name
+% Config
+modelName = 'LungModel';
 Tsim = 200;
 perturbation = 0.20; 
 
@@ -17,27 +16,24 @@ Pao_signal = Pao_amp * sin(2*pi*freq*t);
 paramNames = {'Rc', 'Rp', 'Cs', 'Cl', 'Cw'};
 nomValues  = [1.0,  0.5,  0.005, 0.2,  0.2 ];
 
-%% 2. Nominal Simulation
-fprintf('Running Nominal Simulation...\n');
+%% Nominal Simulation
 paramsNom = cell2struct(num2cell(nomValues), paramNames, 2);
 
 % Run Sim
 outNom = runSimWithInput(modelName, paramsNom, t, Pao_signal);
 
 % Extract Data
-% Assuming Output is 'yout' Dataset. Adjust index {1} if multiple outports.
 q_nom = outNom.yout{1}.Values.Data;
 t_nom = outNom.yout{1}.Values.Time;
 
-% Compute Y (Steady State Amplitude)
-% Create struct compatible with your function
+% Compute Y
 Q_struct_nom.time = t_nom;
 Q_struct_nom.Data = q_nom;
 Y_nom = compute_Y_from_Q(Q_struct_nom);
 
 fprintf('Nominal Y (Amplitude): %.4f\n\n', Y_nom);
 
-%% 3. Sensitivity Loop
+%% Sensitivity Loop
 results = table('Size',[5,4], 'VariableTypes',{'string','double','double','double'}, ...
     'VariableNames',{'Parameter','Nominal_Y','New_Y','Sensitivity_Percent'});
 
@@ -85,7 +81,6 @@ for i = 1:length(paramNames)
     
     figure(figDiff);
     subplot(2,3,i);
-    % Plot last 5 seconds
     plot_idx = t_nom > (Tsim - 5);
     plot(t_nom(plot_idx), diff_signal(plot_idx), 'r', 'LineWidth', 1.5);
     title(['\Delta Q for \Delta ' currentParam]);
@@ -93,11 +88,9 @@ for i = 1:length(paramNames)
     xlim([Tsim-5, Tsim]);
 end
 
-% Check dir exists
-if ~exist('report/img', 'dir'), mkdir('report/img'); end
 saveas(gcf, 'report/img/params_diff.png');
 
-%% Summary
+%% Print Results
 disp('------------------------------------------------');
 disp(results);
 [maxS, maxIdx] = max(results.Sensitivity_Percent);
